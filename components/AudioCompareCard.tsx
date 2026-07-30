@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { AudioTrack } from '../types';
 import { Play, Pause, RefreshCw } from 'lucide-react';
 
@@ -65,7 +66,14 @@ export const AudioCompareCard: React.FC<Props> = ({ track }) => {
   };
 
   return (
-    <div className="bg-background-light border border-zinc-800 rounded-2xl p-6 overflow-hidden hover:border-zinc-700 transition-colors duration-300">
+    <motion.div 
+      initial={{ opacity: 0, y: 60, scale: 0.92, rotateX: 12 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+      viewport={{ once: false, amount: 0.2 }}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -6, scale: 1.01 }}
+      className="bg-background-light border border-zinc-800 rounded-2xl p-6 overflow-hidden hover:border-zinc-700/80 transition-colors duration-300 shadow-xl"
+    >
       {/* Hidden Audio Elements */}
       <audio 
         ref={rawAudioRef} 
@@ -80,26 +88,28 @@ export const AudioCompareCard: React.FC<Props> = ({ track }) => {
 
       <div className="flex justify-between items-start mb-6">
         <div>
-          <h3 className="text-xl font-bold text-zinc-100">{track.title}</h3>
-          <p className="text-zinc-500 text-sm mt-1">{track.description}</p>
+          <h3 className="font-display text-xl font-bold text-zinc-100 tracking-tight">{track.title}</h3>
+          <p className="text-zinc-400 text-sm mt-1">{track.description}</p>
         </div>
-        <button 
+        <motion.button 
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.92 }}
           onClick={togglePlay}
-          className="bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center hover:bg-orange-600 transition-all shadow-lg shadow-primary/20"
+          className="bg-primary text-black font-semibold w-12 h-12 rounded-full flex items-center justify-center hover:bg-cyan-300 transition-colors duration-200 shadow-md shadow-primary/25 cursor-pointer shrink-0"
           aria-label={isPlaying ? "Pause" : "Play"}
         >
-          {isPlaying ? <Pause size={24} fill="currentColor" /> : <Play size={24} fill="currentColor" className="ml-1" />}
-        </button>
+          {isPlaying ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" className="ml-0.5" />}
+        </motion.button>
       </div>
 
       {/* Visualizer / Image Area */}
       <div className="relative aspect-video rounded-xl overflow-hidden mb-6 bg-zinc-800 group">
         {/* Images */}
         <div className={`absolute inset-0 transition-opacity duration-300 ${isMixed ? 'opacity-0' : 'opacity-100'}`}>
-             <img src={track.imageRaw} alt="Raw Audio Visualization" className="w-full h-full object-cover opacity-80" loading="lazy" />
+          <img src={track.imageRaw} alt="Raw Audio Visualization" className="w-full h-full object-cover grayscale contrast-125 brightness-90 opacity-90" loading="lazy" />
         </div>
         <div className={`absolute inset-0 transition-opacity duration-300 ${isMixed ? 'opacity-100' : 'opacity-0'}`}>
-             <img src={track.imageMixed} alt="Mixed Audio Visualization" className="w-full h-full object-cover" loading="lazy" />
+          <img src={track.imageMixed} alt="Mixed Audio Visualization" className="w-full h-full object-cover" loading="lazy" />
         </div>
 
         {/* Labels Overlay */}
@@ -109,10 +119,10 @@ export const AudioCompareCard: React.FC<Props> = ({ track }) => {
             <span className="text-xs font-bold bg-black/60 backdrop-blur-sm text-white px-3 py-1.5 rounded border border-white/10">RAW</span>
           </div>
           {/* Vertical Divider Line */}
-          <div className="w-[2px] h-full bg-primary/50 shadow-[0_0_10px_rgba(255,107,0,0.5)]"></div>
+          <div className="w-[2px] h-full bg-primary/50 shadow-[0_0_10px_rgba(0,210,255,0.5)]"></div>
           {/* Right Label (Mixed) */}
           <div className={`w-1/2 h-full flex items-center justify-center transition-opacity duration-300 ${isMixed ? 'opacity-100' : 'opacity-30'}`}>
-            <span className="text-xs font-bold bg-primary text-white px-3 py-1.5 rounded shadow-lg">MIXED</span>
+            <span className="text-xs font-bold bg-primary text-black px-3 py-1.5 rounded shadow-lg">MIXED</span>
           </div>
         </div>
       </div>
@@ -134,14 +144,16 @@ export const AudioCompareCard: React.FC<Props> = ({ track }) => {
         </div>
 
         {/* Toggle Button */}
-        <button 
+        <motion.button 
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.98 }}
           onClick={toggleMix}
-          className="w-full bg-zinc-800 hover:bg-zinc-700 text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-[0.99] border border-transparent hover:border-zinc-600"
+          className="w-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-200 py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors duration-200 border border-zinc-700/80 hover:border-zinc-500 shadow-sm cursor-pointer"
         >
-          <RefreshCw size={18} className={isMixed ? "rotate-180 transition-transform" : "transition-transform"} />
+          <RefreshCw size={17} className={isMixed ? "rotate-180 transition-transform duration-300" : "transition-transform duration-300"} />
           {isMixed ? 'Ouvir Versão Original (RAW)' : 'Ouvir Versão Mixada'}
-        </button>
+        </motion.button>
       </div>
-    </div>
+    </motion.div>
   );
 };

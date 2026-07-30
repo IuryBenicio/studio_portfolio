@@ -12,9 +12,9 @@ export const NAV_LINKS = [
 export const AUDIO_TRACKS: AudioTrack[] = [
   {
     id: '1',
-    title: 'Rock Session: High Voltage',
-    description: 'Guitarras densas e bateria explosiva',
-    imageRaw: 'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&q=80&w=1000',
+    title: 'Bateria',
+    description: 'Bateria explosiva, com som moderno, e sem qualquer uso de substituição por triggers',
+    imageRaw: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&q=80&w=1000',
     imageMixed: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&q=80&w=1000',
     audioRawUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/raw_drums_1.wav', // Placeholder
     audioMixedUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/mixed_drums_1.wav', // Placeholder
@@ -22,9 +22,9 @@ export const AUDIO_TRACKS: AudioTrack[] = [
   },
   {
     id: '2',
-    title: 'Pop Vocal: Crystal Clear',
-    description: 'Tratamento vocal e espacialidade',
-    imageRaw: 'https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&q=80&w=1000',
+    title: 'Live Session',
+    description: 'Mixagem completa gravada inteiramente ao vivo',
+    imageRaw: 'https://png.pngtree.com/thumb_back/fh260/background/20240610/pngtree-concert-light-show-stage-lights-image_15746702.jpg',
     imageMixed: 'https://png.pngtree.com/thumb_back/fh260/background/20240610/pngtree-concert-light-show-stage-lights-image_15746702.jpg',
     audioRawUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/raw_band_2.wav', // Placeholder
     audioMixedUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/mixed_band_2.wav', // Placeholder
@@ -35,11 +35,11 @@ export const AUDIO_TRACKS: AudioTrack[] = [
 export const PROJECTS: Project[] = [
   {
     id: '1',
-    title: 'Glaudiston - Drum cover - Heretic',
-    category: 'Drum Cover',
-    description: 'Drum cover',
-    imageUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/glau',
-    link: 'https://youtu.be/JeizxEjA0pg?list=RDJeizxEjA0pg'
+    title: 'Gleicy Nogueira - Single - Vivo em Ti',
+    category: 'Gospel',
+    description: 'Single Vivo em Ti da Cantora Gleicy Nogueira',
+    imageUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/gleicy.jpeg',
+    link: 'https://youtu.be/f0F5j1F1r44?list=RDf0F5j1F1r44'
   },
   {
     id: '2',
@@ -51,6 +51,14 @@ export const PROJECTS: Project[] = [
   },
   {
     id: '3',
+    title: 'Joel Reis - Cover - I Will Be Here For You ',
+    category: 'Gospel',
+    description: 'Cover da música I Will Be Here For You do Michael W Smith',
+    imageUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/Gemini_Generated_Image_2cf0k02cf0k02cf0.png',
+    link: 'https://www.instagram.com/reel/DZaNsLPRHS6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=='
+  },
+  {
+    id: '4',
     title: 'Zion - Gláucia Rosane - Cover',
     category: 'Gospel',
     description: 'Single',
@@ -58,7 +66,15 @@ export const PROJECTS: Project[] = [
     link: 'https://youtu.be/bwwaajYq1TA'
   },
   {
-    id: '4',
+    id: '5',
+    title: 'Glaudiston - Drum cover - Heretic',
+    category: 'Drum Cover',
+    description: 'Drum cover',
+    imageUrl: 'https://dccfcnhg8ntycdpp.public.blob.vercel-storage.com/glau',
+    link: 'https://youtu.be/JeizxEjA0pg?list=RDJeizxEjA0pg'
+  },
+  {
+    id: '6',
     title: 'Iury Benicio - Drum cover - Rope',
     category: 'Drum Cover',
     description: 'Drum cover desse grande clássio do foofighters',
@@ -70,14 +86,14 @@ export const PROJECTS: Project[] = [
 export const SERVICES: Service[] = [
   {
     id: 's1',
-    title: 'Drum Mixing',
+    title: 'Drum Mixing and edit',
     description: 'Processamento completo de bateria: sample replacement opcional, phase correction e o punch ideal.',
     features: ['Alinhamento de Fase', 'Triggering de alta fidelidade', 'Parallel Compression'],
     iconType: 'drum'
   },
   {
     id: 's2',
-    title: 'Single Mix & Master',
+    title: 'Single or Cover Mix & Master',
     description: 'Sua track pronta para as plataformas. Equilíbrio tonal perfeito e volume competitivo.',
     features: ['Mixagem Híbrida', 'Masterização p/ Streaming', '3 Revisões inclusas'],
     isPopular: true,
