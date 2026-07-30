@@ -67,11 +67,11 @@ export const AudioCompareCard: React.FC<Props> = ({ track }) => {
 
   return (
     <motion.div 
-      initial={{ opacity: 0, y: 60, scale: 0.92, rotateX: 12 }}
-      whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -6, scale: 1.01 }}
+      initial={{ opacity: 0, y: 35, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={{ y: -4, scale: 1.01 }}
       className="bg-background-light border border-zinc-800 rounded-2xl p-6 overflow-hidden hover:border-zinc-700/80 transition-colors duration-300 shadow-xl"
     >
       {/* Hidden Audio Elements */}

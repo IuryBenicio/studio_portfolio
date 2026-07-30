@@ -5,10 +5,10 @@ import { Music2, Instagram, Mail, Video } from 'lucide-react';
 export const Footer: React.FC = React.memo(() => {
   return (
     <motion.footer 
-      initial={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 25 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6 }}
       className="py-12 px-6 md:px-20 border-t border-zinc-800 bg-background-light"
     >
       <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">

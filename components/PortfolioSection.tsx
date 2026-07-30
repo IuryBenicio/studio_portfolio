@@ -23,27 +23,27 @@ export const PortfolioSection: React.FC = React.memo(() => {
       id="works" 
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6 }}
       className="py-24 px-6 md:px-20 bg-background-light/30"
     >
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <motion.h2 
-            initial={{ opacity: 0, y: 40, filter: 'blur(6px)' }}
-            whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="font-display text-3xl md:text-5xl font-bold mb-8 text-white tracking-tight"
           >
             Alguns Já Trabalhos Feitos
           </motion.h2>
 
           <motion.div 
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
             className="flex gap-3 overflow-x-auto pb-4 no-scrollbar"
           >
             {categories.map(cat => (
@@ -75,12 +75,12 @@ export const PortfolioSection: React.FC = React.memo(() => {
               <motion.div 
                 key={project.id} 
                 layout
-                initial={{ opacity: 0, scale: 0.82, y: 50, rotate: idx % 2 === 0 ? -2 : 2 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.85, y: 30 }}
-                viewport={{ once: false, amount: 0.15 }}
-                transition={{ duration: 0.6, delay: (idx % 3) * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -8, scale: 1.02 }}
+                initial={{ opacity: 0, scale: 0.92, y: 35 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: (idx % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6, scale: 1.01 }}
                 className="group relative bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 cursor-pointer hover:border-zinc-600 transition-colors shadow-xl"
               >
                 <div 

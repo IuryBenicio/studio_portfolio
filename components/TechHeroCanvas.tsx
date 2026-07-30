@@ -71,8 +71,11 @@ export const TechHeroCanvas: React.FC = () => {
       'rgba(56, 189, 248, ',  // Light Cyan
     ];
 
-    // Create particles
-    const particleCount = Math.min(Math.floor((width * height) / 12000), 85);
+    const isMobile = width < 768;
+    // Create particles - lighter on mobile for high FPS scroll performance
+    const particleCount = isMobile 
+      ? Math.min(Math.floor((width * height) / 18000), 30)
+      : Math.min(Math.floor((width * height) / 12000), 85);
     const particles: Particle[] = [];
 
     for (let i = 0; i < particleCount; i++) {
@@ -257,8 +260,8 @@ export const TechHeroCanvas: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 w-full h-full pointer-events-auto"
-      style={{ display: 'block' }}
+      className="absolute inset-0 w-full h-full pointer-events-none"
+      style={{ display: 'block', touchAction: 'pan-y' }}
     />
   );
 };

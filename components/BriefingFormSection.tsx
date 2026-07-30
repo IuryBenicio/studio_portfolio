@@ -64,15 +64,15 @@ export const BriefingFormSection: React.FC = React.memo(() => {
       id="briefing" 
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6 }}
       className="py-24 px-6 md:px-20"
     >
       <motion.div 
-        initial={{ opacity: 0, scale: 0.85, y: 60, rotateX: -10 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0, rotateX: 0 }}
-        viewport={{ once: false, amount: 0.2 }}
-        transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+        initial={{ opacity: 0, y: 35, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="max-w-4xl mx-auto bg-zinc-900/90 border border-zinc-800 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden"
       >
         {/* Decorative glow */}
@@ -85,10 +85,10 @@ export const BriefingFormSection: React.FC = React.memo(() => {
 
         <form className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10" onSubmit={handleSubmit}>
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ delay: 0.15, duration: 0.5 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1, duration: 0.4 }}
             className="flex flex-col gap-2 md:col-span-2"
           >
             <label htmlFor="artistName" className="text-sm font-medium text-zinc-300">Nome do Artista/Banda *</label>
@@ -105,10 +105,10 @@ export const BriefingFormSection: React.FC = React.memo(() => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ delay: 0.25, duration: 0.5 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.15, duration: 0.4 }}
             className="flex flex-col gap-2"
           >
             <label htmlFor="email" className="text-sm font-medium text-zinc-300">Email para contato *</label>
@@ -125,10 +125,10 @@ export const BriefingFormSection: React.FC = React.memo(() => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ delay: 0.35, duration: 0.5 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2, duration: 0.4 }}
             className="flex flex-col gap-2"
           >
             <label htmlFor="whatsapp" className="text-sm font-medium text-zinc-300">Número com WhatsApp para contato *</label>
@@ -145,10 +145,10 @@ export const BriefingFormSection: React.FC = React.memo(() => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ delay: 0.45, duration: 0.5 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.25, duration: 0.4 }}
             className="flex flex-col gap-2 md:col-span-2"
           >
             <label htmlFor="notes" className="text-sm font-medium text-zinc-300">Notas Adicionais & Visão Artística</label>
@@ -164,10 +164,10 @@ export const BriefingFormSection: React.FC = React.memo(() => {
           </motion.div>
 
           <motion.div 
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false }}
-            transition={{ delay: 0.55, duration: 0.5 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3, duration: 0.4 }}
             className="md:col-span-2 mt-4"
           >
             <motion.button 

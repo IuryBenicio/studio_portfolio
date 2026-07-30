@@ -25,16 +25,16 @@ export const ServicesSection: React.FC = React.memo(() => {
       id="services" 
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
-      viewport={{ once: false, amount: 0.15 }}
-      transition={{ duration: 0.8 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.6 }}
       className="py-24 px-6 md:px-20 bg-background-light"
     >
       <div className="max-w-7xl mx-auto">
         <motion.div 
-          initial={{ opacity: 0, y: 40, scale: 0.95 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="text-center mb-16"
         >
           <h2 className="font-display text-3xl md:text-5xl font-bold mb-4 text-white tracking-tight">Serviços</h2>
@@ -43,21 +43,14 @@ export const ServicesSection: React.FC = React.memo(() => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {SERVICES.map((service: Service, idx: number) => {
-            // Custom directional initial states per card for a dramatic multi-directional entrance
-            const cardInitial = idx === 0 
-              ? { opacity: 0, x: -90, rotate: -6, scale: 0.9 }
-              : idx === 1 
-              ? { opacity: 0, y: 90, scale: 0.85 }
-              : { opacity: 0, x: 90, rotate: 6, scale: 0.9 };
-
             return (
               <motion.div 
                 key={service.id} 
-                initial={cardInitial}
-                whileInView={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: service.isPopular ? 1.05 : 1 }}
-                viewport={{ once: false, amount: 0.2 }}
-                transition={{ duration: 0.75, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
-                whileHover={{ y: -10, scale: service.isPopular ? 1.07 : 1.03 }}
+                initial={{ opacity: 0, y: 35, scale: 0.96 }}
+                whileInView={{ opacity: 1, y: 0, scale: service.isPopular ? 1.05 : 1 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.6, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -8, scale: service.isPopular ? 1.07 : 1.02 }}
                 className={`relative p-8 rounded-2xl transition-colors duration-300 group ${
                   service.isPopular 
                     ? 'bg-zinc-900 border-2 border-primary shadow-2xl shadow-primary/20 md:scale-105 z-10' 
@@ -68,7 +61,8 @@ export const ServicesSection: React.FC = React.memo(() => {
                   <motion.div 
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
-                    transition={{ delay: 0.4, type: 'spring', stiffness: 400 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.3, type: 'spring', stiffness: 400 }}
                     className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-black px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase shadow-md shadow-primary/30"
                   >
                     MAIS POPULAR
